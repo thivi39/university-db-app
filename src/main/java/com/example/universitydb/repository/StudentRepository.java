@@ -11,7 +11,7 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     // SELECT ... FROM student WHERE student_code = ?
     Optional<Student> findByStudentCode(String studentCode);
 
-    // WHERE LOWER(full_name) LIKE LOWER('%?%')
+    // WHERE LOWER(full_name) LIKE LOWER(?) with a wildcard on each side of the supplied text
     List<Student> findByFullNameContainingIgnoreCase(String text);
 
     // ORDER BY full_name ASC
@@ -20,6 +20,6 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     // WHERE email = ?  (returns true / false)
     boolean existsByEmail(String email);
 
-    // WHERE email LIKE '%?'  (count rows)
+    // WHERE email LIKE ? (the parameter starts with a wildcard)
     long countByEmailEndingWith(String domain);
 }

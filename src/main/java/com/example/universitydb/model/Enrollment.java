@@ -17,8 +17,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "enrollment",
        uniqueConstraints = @UniqueConstraint(name = "uq_enrollment",
-         columnNames = {"student_id", "course_id"}))
-
+           columnNames = {"student_id", "course_id"}))
 @Getter
 @Setter
 @NoArgsConstructor

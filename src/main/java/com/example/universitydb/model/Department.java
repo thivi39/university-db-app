@@ -23,7 +23,6 @@ public class Department {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     private Long id;
 
     @Column(name = "code", nullable = false, unique = true, length = 10)
@@ -32,7 +31,7 @@ public class Department {
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    // ONE department has MANY lecturers. "mappedBy" = the foreign key lives in the lecturer table.
+    // Lecturer.department owns the relationship and stores the foreign key.
     @OneToMany(mappedBy = "department")
     private List<Lecturer> lecturers = new ArrayList<>();
 }
